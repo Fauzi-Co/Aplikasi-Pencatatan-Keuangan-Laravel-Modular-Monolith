@@ -69,7 +69,7 @@ class CategoryTest extends TestCase
         $response = $this->getJson('/api/kategori');
 
         $response->assertStatus(401)
-                 ->assertJson(['data' => 'Unauthorized']);
+                 ->assertJson(['message' => 'Unauthorized']);
     }
 
     /**
@@ -82,11 +82,12 @@ class CategoryTest extends TestCase
         ])->getJson('/api/kategori');
 
         $response->assertStatus(401)
-                 ->assertJson(['data' => 'Unauthorized']);
+                 ->assertJson(['message' => 'Unauthorized']);
     }
 
     /**
      * Test Case: Menyimpan kategori baru berhasil jika token valid dan input valid.
+     * Response harus 201 Created dan mengembalikan data kategori yang baru dibuat.
      */
     public function test_post_kategori_berhasil_dibuat(): void
     {
@@ -98,8 +99,11 @@ class CategoryTest extends TestCase
             'name' => 'Kategori Baru'
         ]);
 
-        $response->assertStatus(200)
-                 ->assertJson(['data' => 'OK']);
+        $response->assertStatus(201)
+                 ->assertJsonStructure([
+                     'data' => ['id', 'name', 'created_at', 'updated_at']
+                 ])
+                 ->assertJsonPath('data.name', 'Kategori Baru');
 
         $this->assertDatabaseHas('categories', [
             'name' => 'Kategori Baru'
@@ -116,7 +120,7 @@ class CategoryTest extends TestCase
         ]);
 
         $response->assertStatus(401)
-                 ->assertJson(['data' => 'Unauthorized']);
+                 ->assertJson(['message' => 'Unauthorized']);
     }
 
     /**
@@ -131,7 +135,7 @@ class CategoryTest extends TestCase
         ]);
 
         $response->assertStatus(401)
-                 ->assertJson(['data' => 'Unauthorized']);
+                 ->assertJson(['message' => 'Unauthorized']);
     }
 
     /**
@@ -151,7 +155,7 @@ class CategoryTest extends TestCase
         ]);
 
         $response->assertStatus(400)
-                 ->assertJson(['data' => 'Kategori Sudah Ada']);
+                 ->assertJson(['message' => 'Kategori Sudah Ada']);
     }
 
     /**

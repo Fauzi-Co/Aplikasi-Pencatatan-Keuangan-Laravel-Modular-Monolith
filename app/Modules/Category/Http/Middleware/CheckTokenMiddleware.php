@@ -26,7 +26,7 @@ class CheckTokenMiddleware
         $token = $request->bearerToken();
 
         if (!$token) {
-            return response()->json(['data' => 'Unauthorized'], 401);
+            return response()->json(['message' => 'Unauthorized'], 401);
         }
 
         // Serialisasi dan encode payload token yang dicari
@@ -36,7 +36,7 @@ class CheckTokenMiddleware
         $sessionExists = DB::table('sessions')->where('payload', $payload)->exists();
 
         if (!$sessionExists) {
-            return response()->json(['data' => 'Unauthorized'], 401);
+            return response()->json(['message' => 'Unauthorized'], 401);
         }
 
         return $next($request);

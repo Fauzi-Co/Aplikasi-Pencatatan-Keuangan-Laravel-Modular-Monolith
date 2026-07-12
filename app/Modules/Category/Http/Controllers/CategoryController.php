@@ -53,12 +53,19 @@ class CategoryController extends Controller
      */
     public function store(CategoryRequest $request): JsonResponse
     {
-        $success = $this->categoryService->store($request->validated());
+        $category = $this->categoryService->store($request->validated());
 
-        if (!$success) {
-            return response()->json(['data' => 'Kategori Sudah Ada'], 400);
+        if (!$category) {
+            return response()->json(['message' => 'Kategori Sudah Ada'], 400);
         }
 
-        return response()->json(['data' => 'OK'], 200);
+        return response()->json([
+            'data' => [
+                'id'         => $category->id,
+                'name'       => $category->name,
+                'created_at' => $category->created_at,
+                'updated_at' => $category->updated_at,
+            ]
+        ], 201);
     }
 }
