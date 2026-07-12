@@ -3,8 +3,6 @@
 namespace App\Modules\User\Repositories;
 
 use App\Modules\User\Models\User;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 /**
  * Repositori untuk menangani semua operasi database terkait User dan Sesi User.
@@ -31,24 +29,5 @@ class UserRepository
     public function findByEmail(string $email): ?User
     {
         return User::where('email', $email)->first();
-    }
-
-    /**
-     * Menyimpan session login user ke dalam tabel sessions.
-     *
-     * @param int $userId ID dari user yang login
-     * @param string $token Token autentikasi unik yang digenerate
-     * @return void
-     */
-    public function saveSession(int $userId, string $token): void
-    {
-        DB::table('sessions')->insert([
-            'id'            => Str::random(40),
-            'user_id'       => $userId,
-            'ip_address'    => request()->ip(),
-            'user_agent'    => request()->userAgent(),
-            'payload'       => base64_encode(serialize(['token' => $token])),
-            'last_activity' => time(),
-        ]);
     }
 }

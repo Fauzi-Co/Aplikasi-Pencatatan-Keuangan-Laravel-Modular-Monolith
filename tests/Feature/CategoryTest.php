@@ -24,16 +24,15 @@ class CategoryTest extends TestCase
      */
     private function createValidToken(): string
     {
-        $token = Str::random(64);
-        DB::table('sessions')->insert([
-            'id'            => Str::random(40),
-            'user_id'       => 1,
-            'ip_address'    => '127.0.0.1',
-            'user_agent'    => 'TestingAgent',
-            'payload'       => base64_encode(serialize(['token' => $token])),
-            'last_activity' => time(),
-        ]);
-        return $token;
+        $user = \App\Modules\User\Models\User::firstOrCreate(
+            ['email' => 'testuser@example.com'],
+            [
+                'id' => 1,
+                'name' => 'Test User',
+                'password' => \Illuminate\Support\Facades\Hash::make('password123')
+            ]
+        );
+        return $user->createToken('test-token')->plainTextToken;
     }
 
     /**
