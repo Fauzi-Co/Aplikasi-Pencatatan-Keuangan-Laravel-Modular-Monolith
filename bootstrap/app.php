@@ -15,6 +15,10 @@ return Application::configure(basePath: dirname(__DIR__))
             \Illuminate\Support\Facades\Route::middleware('api')
                 ->prefix('api')
                 ->group(base_path('app/Modules/User/Routes/api.php'));
+
+            \Illuminate\Support\Facades\Route::middleware('api')
+                ->prefix('api')
+                ->group(base_path('app/Modules/Category/Routes/api.php'));
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
