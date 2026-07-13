@@ -32,8 +32,9 @@ class LoginTest extends TestCase
         $this->assertNotNull($response->json('data'));
         $this->assertIsString($response->json('data'));
 
-        $this->assertDatabaseHas('sessions', [
-            'user_id' => User::where('email', 'fauzi123@gmail.com')->first()->id,
+        $this->assertDatabaseHas('personal_access_tokens', [
+            'tokenable_id' => User::where('email', 'fauzi123@gmail.com')->first()->id,
+            'tokenable_type' => User::class,
         ]);
     }
 

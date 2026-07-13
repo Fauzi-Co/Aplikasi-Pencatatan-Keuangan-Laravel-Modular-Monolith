@@ -4,7 +4,6 @@ namespace App\Modules\User\Services;
 
 use App\Modules\User\Repositories\UserRepository;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
 /**
  * Service untuk memproses logika bisnis autentikasi (login) user.
@@ -34,11 +33,8 @@ class LoginService
             return null;
         }
 
-        // Generate token acak sepanjang 64 karakter
-        $token = Str::random(64);
-
-        // Simpan token ke database session
-        $this->userRepository->saveSession($user->id, $token);
+        // Generate token menggunakan Laravel Sanctum
+        $token = $user->createToken('auth-token')->plainTextToken;
 
         return $token;
     }
